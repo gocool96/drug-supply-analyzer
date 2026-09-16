@@ -1,0 +1,19 @@
+# Core -- required
+requests>=2.31
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+streamlit>=1.30
+python-dotenv>=1.0
+
+# Answer generation over retrieved passages. Optional at runtime: without an
+# API key the RAG layer still retrieves and displays source passages.
+anthropic>=1.0
+
+# Tests
+pytest>=7.4
+
+# Optional -- better embeddings than the TF-IDF fallback.
+# Pulls in torch (~2 GB), so it is deliberately NOT installed by default.
+# Enable with:  pip install sentence-transformers
+# sentence-transformers>=2.2

@@ -1,0 +1,41 @@
+# The warehouse is rebuilt from public APIs by scripts/refresh.py in ~25 seconds.
+# Committing a 53 MB binary that regenerates itself would be pointless and would
+# make the repo slow to clone.
+data/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Fitted TF-IDF vectorizer -- a build artifact, rebuilt by src/rag/index.py
+*.joblib
+
+# Secrets. ANTHROPIC_API_KEY lives here and must never be committed.
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Tooling
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
