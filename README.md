@@ -175,6 +175,14 @@ docs/
 
 ---
 
+## Planned: daily change tracking
+
+Not built yet. The next addition will answer "what changed in the drug list?":
+
+- save a small daily snapshot: product code, status and status date
+- compare two snapshots to find added, removed and changed products
+- publish the changes as CSV, only on days when something changed
+
 ## What this project does not do
 
 - No authentication or multi-user support -- it is a single-user analytical tool
