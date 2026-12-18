@@ -2,10 +2,20 @@
 
 from __future__ import annotations
 
+import csv
 from pathlib import Path
 from typing import Dict, List, Sequence
 
 from .snapshot import read_snapshot
+
+# If a new snapshot has this much fewer products than the old one, assume the
+# download was cut short. Real products leave the list slowly, a few at a time.
+MAX_DROP = 0.05
+
+
+class SnapshotError(RuntimeError):
+    """A snapshot is missing, unreadable or looks incomplete."""
+
 
 FIELDS = ("drug_code", "change", "old_status", "new_status", "old_date", "new_date")
 
@@ -47,5 +57,32 @@ def compare(old_rows: Sequence[Sequence[str]], new_rows: Sequence[Sequence[str]]
     return changes
 
 
-def compare_files(old_path: Path, new_path: Path) -> List[Dict[str, str]]:
-    return compare(read_snapshot(old_path), read_snapshot(new_path))
+def ensure_complete(old_rows: Sequence, new_rows: Sequence, max_drop: float = MAX_DROP) -> None:
+    """Refuse to compare when the new snapshot looks cut short.
+
+    Without this, a partial download would be reported as thousands of
+    products removed in one day.
+    """
+    if not new_rows:
+        raise SnapshotError("The new snapshot has no products")
+    if old_rows and len(new_rows) < len(old_rows) * (1 - max_drop):
+        raise SnapshotError(
+            "The new snapshot has {0} products, down from {1}: probably incomplete".format(
+                len(new_rows), len(old_rows)
+            )
+        )
+
+
+def _read(path: Path) -> List[List[str]]:
+    try:
+        return read_snapshot(path)
+    except FileNotFoundError as error:
+        raise SnapshotError("Snapshot not found: {0}".format(path)) from error
+    except (OSError, EOFError, StopIteration, UnicodeDecodeError, csv.Error) as error:
+        raise SnapshotError("Snapshot is unreadable or cut short: {0}".format(path)) from error
+
+
+def compare_files(old_path: Path, new_path: Path, max_drop: float = MAX_DROP) -> List[Dict[str, str]]:
+    old_rows, new_rows = _read(old_path), _read(new_path)
+    ensure_complete(old_rows, new_rows, max_drop)
+    return compare(old_rows, new_rows)
