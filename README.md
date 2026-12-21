@@ -175,13 +175,42 @@ docs/
 
 ---
 
-## Planned: daily change tracking
+## Daily change tracking
 
-Not built yet. The next addition will answer "what changed in the drug list?":
+A small job answers "what changed in the drug list since yesterday?". It runs
+once a day on a server (`scripts/run_daily.sh`, started by cron).
 
-- save a small daily snapshot: product code, status and status date
-- compare two snapshots to find added, removed and changed products
-- publish the changes as CSV, only on days when something changed
+1. **Snapshot.** It downloads the status feed (one row per product, about
+   58,600 rows) and keeps three columns: `drug_code`, `status`, `history_date`.
+   The file is a gzipped CSV in `data/snapshots/`, about 270 KB, and stays on
+   the server. It is not committed. The last 7 are kept.
+2. **Compare.** It matches today's snapshot with the previous one by drug code.
+   A code only in the new one is `added`, only in the old one is `removed`, and
+   a code in both with a different status is `status_changed`. A change of date
+   alone is ignored.
+3. **Record.** Changes are appended to `changes/changes.csv` with the day they
+   were detected. A day with no changes writes nothing, so nothing is committed.
+
+Safety checks, so a bad download cannot produce a false report:
+
+- an empty feed, a missing file or a cut-short file stops the run with an error
+- if the new snapshot has more than 5 percent fewer products than the old one,
+  the run stops instead of reporting thousands of removals (the 5 percent limit
+  is a first guess, `MAX_DROP` in `src/changes/compare.py`)
+- a snapshot that fails these checks is deleted, so it never becomes tomorrow's
+  baseline
+- running twice on the same day replaces that day's rows, with no duplicates
+
+What it showed in its first days: on 19 December it recorded 13 changes (6
+products added as Approved and 7 moved from Approved to Marketed), and 0 on 20
+and 21 December. Three days is too few to say how often the feed changes.
+
+Run it by hand:
+
+```
+python scripts/daily_changes.py            # snapshot, compare, record
+python scripts/compare.py OLD.csv.gz NEW.csv.gz   # compare two snapshots
+```
 
 ## What this project does not do
 
