@@ -12,3 +12,15 @@ detected_date,drug_code,change,old_status,new_status,old_date,new_date
 2026-12-19,107656,added,,Approved,,2026-12-17
 2026-12-19,107675,added,,Approved,,2026-12-17
 2026-12-19,107692,added,,Approved,,2026-12-18
+2026-12-22,43273,status_changed,Dormant,Marketed,2026-03-28,2026-11-23
+2026-12-22,104448,status_changed,Approved,Marketed,2025-02-27,2026-12-10
+2026-12-22,107022,status_changed,Approved,Marketed,2026-04-23,2026-12-10
+2026-12-22,107023,status_changed,Approved,Marketed,2026-04-23,2026-12-10
+2026-12-22,107287,status_changed,Approved,Marketed,2026-08-12,2026-12-04
+2026-12-22,107677,added,,Approved,,2026-12-17
+2026-12-22,107678,added,,Approved,,2026-12-17
+2026-12-22,107682,added,,Approved,,2026-12-18
+2026-12-22,107683,added,,Approved,,2026-12-18
+2026-12-22,107684,added,,Approved,,2026-12-18
+2026-12-22,107686,added,,Approved,,2026-12-18
+2026-12-22,107694,added,,Approved,,2026-12-21
