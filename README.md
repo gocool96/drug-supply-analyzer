@@ -191,6 +191,17 @@ once a day on a server (`scripts/run_daily.sh`, started by cron).
 3. **Record.** Changes are appended to `changes/changes.csv` with the day they
    were detected. A day with no changes writes nothing, so nothing is committed.
 
+To see the changes per day, by kind and status:
+
+```
+python scripts/changes_report.py
+```
+
+The query is `CHANGES_PER_DAY_BY_STATUS` in `src/changes/report.py`. It loads
+`changes/changes.csv` into an in-memory SQLite table and groups by day, kind of
+change and status. For a removed product the status is the one it had before it
+disappeared.
+
 Safety checks, so a bad download cannot produce a false report:
 
 - an empty feed, a missing file or a cut-short file stops the run with an error
