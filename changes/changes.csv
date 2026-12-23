@@ -24,3 +24,33 @@ detected_date,drug_code,change,old_status,new_status,old_date,new_date
 2026-12-22,107684,added,,Approved,,2026-12-18
 2026-12-22,107686,added,,Approved,,2026-12-18
 2026-12-22,107694,added,,Approved,,2026-12-21
+2026-12-23,468,status_changed,Dormant,Cancelled Post Market,2018-08-02,2026-11-06
+2026-12-23,2966,status_changed,Dormant,Cancelled Post Market,2018-08-02,2026-11-06
+2026-12-23,11025,status_changed,Dormant,Cancelled Post Market,2018-08-02,2026-11-06
+2026-12-23,11798,status_changed,Dormant,Cancelled Post Market,2018-08-02,2026-11-06
+2026-12-23,78410,status_changed,Marketed,Cancelled Post Market,2007-09-24,2026-12-04
+2026-12-23,92309,status_changed,Marketed,Cancelled Post Market,2022-08-04,2026-11-24
+2026-12-23,106766,status_changed,Approved,Marketed,2026-01-23,2026-12-09
+2026-12-23,106767,status_changed,Approved,Marketed,2026-01-23,2026-12-09
+2026-12-23,107059,added,,Approved,,2026-12-21
+2026-12-23,107060,added,,Approved,,2026-12-21
+2026-12-23,107061,added,,Approved,,2026-12-21
+2026-12-23,107062,added,,Approved,,2026-12-21
+2026-12-23,107072,added,,Approved,,2026-12-21
+2026-12-23,107073,added,,Approved,,2026-12-21
+2026-12-23,107074,added,,Approved,,2026-12-21
+2026-12-23,107075,added,,Approved,,2026-12-21
+2026-12-23,107263,status_changed,Approved,Marketed,2026-08-04,2026-12-15
+2026-12-23,107322,added,,Approved,,2026-12-21
+2026-12-23,107323,added,,Approved,,2026-12-21
+2026-12-23,107324,added,,Approved,,2026-12-21
+2026-12-23,107325,added,,Approved,,2026-12-21
+2026-12-23,107531,added,,Approved,,2026-12-21
+2026-12-23,107532,added,,Approved,,2026-12-21
+2026-12-23,107533,added,,Approved,,2026-12-21
+2026-12-23,107534,added,,Approved,,2026-12-21
+2026-12-23,107685,added,,Approved,,2026-12-18
+2026-12-23,107689,added,,Approved,,2026-12-18
+2026-12-23,107690,added,,Approved,,2026-12-18
+2026-12-23,107692,removed,Approved,,2026-12-18,
+2026-12-23,107693,added,,Approved,,2026-12-21
