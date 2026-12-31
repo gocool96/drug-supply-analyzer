@@ -94,3 +94,11 @@ detected_date,drug_code,change,old_status,new_status,old_date,new_date
 2026-12-30,107229,added,,Approved,,2026-12-29
 2026-12-30,107376,status_changed,Approved,Marketed,2026-09-24,2026-12-17
 2026-12-30,107402,status_changed,Approved,Marketed,2026-09-29,2026-12-16
+2026-12-31,14565,status_changed,Dormant,Cancelled Post Market,2018-07-07,2026-11-06
+2026-12-31,83565,status_changed,Marketed,Dormant,2013-05-10,2026-12-14
+2026-12-31,93594,status_changed,Approved,Cancelled (Transitioned To Biocides),2015-12-09,2026-12-23
+2026-12-31,101325,status_changed,Dormant,Cancelled (Transitioned To Biocides),2024-07-30,2026-12-23
+2026-12-31,103559,status_changed,Approved,Cancelled Pre Market,2024-04-05,2026-12-02
+2026-12-31,103941,status_changed,Approved,Cancelled Pre Market,2025-07-08,2026-12-23
+2026-12-31,103942,status_changed,Marketed,Cancelled Post Market,2025-09-03,2026-12-23
+2026-12-31,106866,status_changed,Approved,Marketed,2026-02-25,2026-12-18
