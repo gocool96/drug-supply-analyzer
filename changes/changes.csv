@@ -102,3 +102,9 @@ detected_date,drug_code,change,old_status,new_status,old_date,new_date
 2026-12-31,103941,status_changed,Approved,Cancelled Pre Market,2025-07-08,2026-12-23
 2026-12-31,103942,status_changed,Marketed,Cancelled Post Market,2025-09-03,2026-12-23
 2026-12-31,106866,status_changed,Approved,Marketed,2026-02-25,2026-12-18
+2027-01-01,103198,added,,Approved,,2026-12-31
+2027-01-01,106776,status_changed,Approved,Marketed,2026-01-28,2026-12-16
+2027-01-01,106777,status_changed,Approved,Marketed,2026-01-28,2026-12-16
+2027-01-01,106865,status_changed,Approved,Marketed,2026-02-24,2026-12-29
+2027-01-01,107421,added,,Approved,,2026-12-31
+2027-01-01,107711,added,,Approved,,2026-12-30
